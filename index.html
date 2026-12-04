@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>My Daily 66</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eef2f8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="My Daily 66">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#eef2f8;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;color:#14213d}
+.wrap{max-width:520px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 14px calc(40px + env(safe-area-inset-bottom))}
+h1{font-size:30px;margin:6px 4px 2px;letter-spacing:-.5px}
+.sub{margin:0 4px 16px;color:#5b6b85;font-size:14px;line-height:1.35}
+.tabs{display:flex;background:#dfe6f2;border-radius:14px;padding:4px;margin-bottom:14px}
+.tab{flex:1;border:0;background:transparent;font-size:16px;font-weight:600;padding:12px 0;border-radius:11px;color:#5b6b85}
+.tab.on{background:#fff;color:#1d4ed8;box-shadow:0 1px 4px rgba(20,33,61,.15)}
+.card{background:#fff;border-radius:20px;box-shadow:0 2px 12px rgba(20,33,61,.08);padding:20px;margin-bottom:14px}
+.date{font-size:13px;color:#5b6b85;text-transform:uppercase;letter-spacing:.8px;font-weight:600}
+.score{font-size:64px;font-weight:800;letter-spacing:-2px;line-height:1.05;margin:4px 0 2px}
+.score small{font-size:32px;color:#8a97ad;font-weight:700;letter-spacing:0}
+.goal{display:none;margin:2px 0 6px;font-size:18px;font-weight:700;color:#15803d}
+.goal.show{display:block}
+.bar{height:14px;background:#e3e9f4;border-radius:99px;overflow:hidden;margin-top:12px}
+.fill{height:100%;width:0;background:#2563eb;border-radius:99px;transition:width .25s}
+.fill.done{background:#16a34a}
+.status{margin-top:10px;font-size:13px;color:#5b6b85;min-height:18px}
+.status.err{color:#b91c1c}
+.status.warn{color:#9a6b00}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-top:1px solid #edf1f7}
+.row:first-child{border-top:0}
+.lab{flex:1;min-width:0}
+.lab b{display:block;font-size:16px;font-weight:600;line-height:1.2}
+.lab span{font-size:12.5px;color:#7a889f}
+.ctl{display:flex;align-items:center;gap:8px}
+.n{min-width:34px;text-align:center;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.btn{width:52px;height:52px;border-radius:16px;border:0;font-size:28px;font-weight:600;line-height:1;display:flex;align-items:center;justify-content:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.plus{background:#2563eb;color:#fff}
+.plus:active{background:#1d4ed8;transform:scale(.95)}
+.minus{background:#e8eefa;color:#1d4ed8;width:44px;height:44px;border-radius:14px}
+.minus:active{background:#d5e0f5}
+.btn[disabled]{opacity:.35}
+.tog{width:auto;padding:0 18px;font-size:16px}
+.tog.on{background:#16a34a}
+h2{font-size:17px;margin:4px 0 8px}
+.undo{width:100%;border:0;background:#fff;color:#1d4ed8;font-size:16px;font-weight:600;padding:15px;border-radius:16px;box-shadow:0 2px 12px rgba(20,33,61,.08);margin-bottom:14px}
+.undo[disabled]{color:#a3aec2}
+textarea,input[type=text]{width:100%;border:1px solid #d6deec;border-radius:12px;padding:10px;font:16px -apple-system,Arial,sans-serif;color:#14213d;margin:4px 0 10px}
+textarea{min-height:74px;resize:vertical}
+label{font-size:13px;font-weight:600;color:#5b6b85}
+.lock{background:#fff7e0;color:#7a5a00;border-radius:12px;padding:10px 12px;font-size:13.5px;margin-bottom:12px;display:none}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.srow .status{margin-top:0;flex:1}
+.refresh,.pbtn{border:0;background:#e8eefa;color:#1d4ed8;font-size:15px;font-weight:600;padding:10px 14px;border-radius:12px;touch-action:manipulation}
+.refresh:active,.pbtn:active{background:#d5e0f5}
+.pbtn.primary{background:#2563eb;color:#fff}
+.foot{text-align:center;color:#8a97ad;font-size:12px;margin-top:6px}
+.foot a{color:#5b6b85}
+#setup{display:none}
+#setup p{font-size:14px;line-height:1.4;color:#34435f;margin:6px 0 10px}
+.msg{font-size:13.5px;margin:2px 0 10px;min-height:18px}
+.msg.err{color:#b91c1c}
+.msg.ok{color:#15803d}
+.fails{font-size:12.5px;color:#7a889f;margin-top:10px;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>My Daily 66</h1>
+  <p class="sub">Alicia Turner · eXp Realty. Tap as you go. Every tap saves, even with no signal.</p>
+
+  <div class="card" id="setup">
+    <h2 id="setupTitle">One-time setup</h2>
+    <p id="setupText">Paste your sync code once. It lets this app save to your Daily Success Journal. You won't need to sign in to Google.</p>
+    <input type="text" id="tokenIn" placeholder="Sync code" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <div class="msg" id="setupMsg"></div>
+    <button class="pbtn primary" id="tokenSave">Save and connect</button>
+    <button class="pbtn" id="tokenForget" style="display:none">Forget code</button>
+    <button class="pbtn" id="setupClose" style="display:none">Close</button>
+    <div class="fails" id="fails"></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab on" id="tabToday">Today</button>
+    <button class="tab" id="tabYest">Yesterday</button>
+  </div>
+  <div class="card">
+    <div class="date" id="dateLbl">&nbsp;</div>
+    <div class="score"><span id="score">0</span> <small>/ 66</small></div>
+    <div class="goal" id="goal">✓ Goal reached</div>
+    <div class="bar"><div class="fill" id="fill"></div></div>
+    <div class="srow"><div class="status" id="status">Loading…</div><button class="refresh" id="refreshBtn">↻ Refresh</button></div>
+  </div>
+  <div class="lock" id="lock">This day is read-only (it was logged before this tracker started).</div>
+  <button class="undo" id="undo" disabled>↶ Undo last tap</button>
+  <div class="card" id="acts"></div>
+  <div class="card" id="jcard"><h2>Journal</h2><div id="jfields"></div></div>
+  <div class="foot">Saves to your Daily Success Journal sheet · <a href="#" id="settingsLink">Settings</a></div>
+</div>
+<script>
+(function(){
+'use strict';
+// ---------------- config ----------------
+var ENDPOINT='https://script.google.com/macros/s/AKfycbxheyGy-qZLC3xRg7hOBM_s1PfhisFZmBFyQH0PRks06ZieNZoQccX51T0S69CgFjgyHQ/exec';
+var MIN_DATE='2026-12-02';          // earlier days are read-only (the script enforces this too)
+var TZ='America/Indianapolis';
+var GOAL=66;
+var ACTS=[
+ {key:'out',label:'Outbound calls / texts / emails',sub:'1 pt each · max 39 pts/day',type:'per',pts:1,cap:39},
+ {key:'fu',label:'Follow-up conversations',sub:'3 pts each',type:'per',pts:3},
+ {key:'note',label:'Note cards',sub:'5 pts each',type:'per',pts:5},
+ {key:'soc',label:'Social media posts',sub:'10 pts each',type:'per',pts:10},
+ {key:'hud',label:'Attended daily huddle',sub:'5 pts',type:'toggle',pts:5},
+ {key:'pop',label:'Pop-bys',sub:'5 pts each',type:'per',pts:5},
+ {key:'role',label:'Role play (minutes)',sub:'5 pts per 15 min · +15 per tap',type:'role',step:15},
+ {key:'show',label:'Showings',sub:'1–3 = 5 pts · 4+ = 10 pts',type:'show'},
+ {key:'bc',label:'Buyer consultations',sub:'20 pts each',type:'per',pts:20},
+ {key:'sa',label:'Seller appointments',sub:'40 pts each',type:'per',pts:40},
+ {key:'oh',label:'Open houses',sub:'10 pts each',type:'per',pts:10},
+ {key:'net',label:'Networking events',sub:'10 pts each',type:'per',pts:10},
+ {key:'host',label:'Events hosted',sub:'25 pts each',type:'per',pts:25},
+ {key:'off',label:'Offers written',sub:'10 pts each',type:'per',pts:10},
+ {key:'acc',label:'Accepted contracts',sub:'20 pts each',type:'per',pts:20},
+ {key:'clo',label:'Closings',sub:'20 pts each',type:'per',pts:20}];
+var JOURNAL=[
+ {key:'j1',label:"3 things I'm grateful for"},
+ {key:'j2',label:'Top 3 opportunities for today'},
+ {key:'j3',label:'Daily affirmations (I am…)'},
+ {key:'j4',label:'3 amazing things that happened today'},
+ {key:'j5',label:'How could I have made today even better?'}];
+var ACT={};ACTS.forEach(function(a){ACT[a.key]=a});
+
+// ---------------- storage ----------------
+var LS=(function(){try{var k='__t';window.localStorage.setItem(k,'1');window.localStorage.removeItem(k);return window.localStorage}catch(e){return null}})();
+var mem={};
+function lsGet(k,def){try{var v=LS?LS.getItem(k):mem[k];return v==null?def:JSON.parse(v)}catch(e){return def}}
+function lsSet(k,v){var s=JSON.stringify(v);try{if(LS)LS.setItem(k,s);else mem[k]=s}catch(e){mem[k]=s}}
+var token=lsGet('d66.token','');
+var queue=lsGet('d66.queue',[]);      // pending ops, oldest first
+var cache=lsGet('d66.cache',{});      // date -> last snapshot from the sheet
+var failed=lsGet('d66.failed',[]);    // ops the sheet refused (kept for display)
+function saveQueue(){lsSet('d66.queue',queue)}
+function saveCache(){lsSet('d66.cache',cache)}
+function saveFailed(){lsSet('d66.failed',failed.slice(-20))}
+
+// ---------------- helpers ----------------
+var $=function(i){return document.getElementById(i)};
+function dkey(off){return new Date(Date.now()+off*864e5).toLocaleDateString('en-CA',{timeZone:TZ})}
+function stamp(){return new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:TZ})+' ET'}
+function fmtDate(k){var p=k.split('-');var d=new Date(Date.UTC(+p[0],+p[1]-1,+p[2],12));
+ return d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',timeZone:'UTC'})}
+function uid(){
+ try{if(window.crypto&&crypto.randomUUID)return crypto.randomUUID().replace(/-/g,'')}catch(e){}
+ return 'o'+Date.now().toString(36)+Math.random().toString(36).slice(2,12)}
+function ptsOf(a,c){c=+c||0;
+ if(a.type==='per'){var p=c*a.pts;return a.cap?Math.min(p,a.cap):p}
+ if(a.type==='toggle')return c>=1?a.pts:0;
+ if(a.type==='role')return 5*Math.floor(c/15);
+ if(a.type==='show')return c>=4?10:(c>=1?5:0);return 0}
+
+var which='today';
+function curDate(){return dkey(which==='yesterday'?-1:0)}
+function editable(date){return date>=MIN_DATE}
+
+// current view of a day = last sheet snapshot + taps still waiting in the queue
+function view(date){
+ var snap=cache[date], counts={}, journal={}, total=0;
+ ACTS.forEach(function(a){counts[a.key]=snap?(+snap.counts[a.key]||0):0});
+ JOURNAL.forEach(function(j){journal[j.key]=snap?(snap.journal[j.key]||''):''});
+ queue.forEach(function(op){
+  if(op.date!==date)return;
+  if(op.type==='add')counts[op.key]=Math.max(0,(counts[op.key]||0)+op.delta);
+  else if(op.type==='set')counts[op.key]=op.value>0?1:0;
+  else if(op.type==='journal')journal[op.key]=op.text;
+ });
+ ACTS.forEach(function(a){total+=ptsOf(a,counts[a.key])});
+ return {counts:counts,journal:journal,total:total,synced:!!snap};
+}
+
+// ---------------- network ----------------
+var syncState={msg:'',kind:'',time:''};
+function setSync(msg,kind){syncState={msg:msg,kind:kind||''};renderStatus()}
+function ApiError(code,msg,retry){var e=new Error(msg||code);e.code=code;e.retry=!!retry;return e}
+function withTimeout(ms){var c=typeof AbortController!=='undefined'?new AbortController():null;var t=setTimeout(function(){if(c)c.abort()},ms);return{signal:c&&c.signal,done:function(){clearTimeout(t)}}}
+function parseReply(text){
+ var j;try{j=JSON.parse(text)}catch(e){
+  if(/<html|<!doctype/i.test(text))throw ApiError('not-updated','The sync script has not been updated yet.',false);
+  throw ApiError('bad-reply','Unexpected reply from the sheet.',true)}
+ if(!j.ok&&j.error){
+  if(j.error==='bad-token')throw ApiError('bad-token','That sync code was not accepted.',false);
+  if(j.error==='not-configured')throw ApiError('not-configured','The sync script has no code set yet.',false);
+  if(j.error==='no-row')throw ApiError('no-row','No row for '+(j.date||'that day')+' in the journal yet.',true);
+  throw ApiError('server',j.error,true)}
+ return j}
+function netGet(params){
+ var q=Object.keys(params).map(function(k){return encodeURIComponent(k)+'='+encodeURIComponent(params[k])}).join('&');
+ var to=withTimeout(25000);
+ return fetch(ENDPOINT+'?'+q,{method:'GET',credentials:'omit',cache:'no-store',redirect:'follow',signal:to.signal})
+  .then(function(r){return r.text()},function(e){throw ApiError('network',String(e&&e.message||e),true)})
+  .then(function(t){to.done();return parseReply(t)},function(e){to.done();throw e});
+}
+function netPost(obj){
+ var to=withTimeout(30000);
+ return fetch(ENDPOINT,{method:'POST',credentials:'omit',cache:'no-store',redirect:'follow',signal:to.signal,
+   headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(obj)})
+  .then(function(r){return r.text()},function(e){throw ApiError('network',String(e&&e.message||e),true)})
+  .then(function(t){to.done();return parseReply(t)},function(e){to.done();throw e});
+}
+// POST first; if the browser blocks the POST (network/CORS error) and the batch is small, retry as GET.
+// Safe because every op has a unique id that the script de-duplicates.
+function sendOps(ops){
+ var body={api:'ops',t:token,ops:ops};
+ return netPost(body).catch(function(e){
+  if(e.code!=='network')throw e;
+  var p=JSON.stringify({ops:ops});
+  if(p.length>3500)throw e;
+  return netGet({api:'ops',t:token,p:p});
+ });
+}
+
+// ---------------- sync ----------------
+var flushing=false, gen=0, inflight={}, flushTimer=null;
+function pendingCount(){return queue.length}
+function scheduleFlush(ms){clearTimeout(flushTimer);flushTimer=setTimeout(flush,ms)}
+function flush(){
+ if(flushing||!queue.length||!token)return Promise.resolve();
+ flushing=true;gen++;
+ var chain=function(){
+  if(!queue.length)return Promise.resolve();
+  var batch=queue.slice(0,25);inflight={};batch.forEach(function(o){inflight[o.id]=1});
+  setSync('Saving…','');
+  return sendOps(batch).then(function(r){
+   var byId={};(r.results||[]).forEach(function(x){byId[x.id]=x});
+   var stop=false, merges=[];
+   batch.forEach(function(op){
+    var x=byId[op.id];
+    if(!x){stop=true;return}                       // no answer for it: leave queued, retry later
+    if(x.ok){removeOp(op.id);return}
+    if(x.conflict&&op.type==='journal'){removeOp(op.id);merges.push({op:op,current:x.current});return}
+    if(x.retry){stop=true;return}                  // e.g. row not created yet
+    removeOp(op.id);failed.push({when:stamp(),date:op.date,key:op.key,type:op.type,error:x.error||'refused'});
+   });
+   Object.keys(r.days||{}).forEach(function(d){cache[d]=r.days[d]});
+   saveQueue();saveCache();saveFailed();
+   merges.forEach(function(m){mergeJournal(m.op,m.current)});
+   inflight={};render();
+   if(stop)throw ApiError('partial','Some taps are still waiting to sync.',true);
+   return chain();
+  });
+ };
+ return chain().then(function(){
+  flushing=false;gen++;inflight={};
+  setSync(failed.length?'Saved. Some taps were refused (see Settings).':'Saved ✓  '+stamp(),failed.length?'warn':'');
+  render();
+ },function(e){
+  flushing=false;gen++;inflight={};
+  handleSyncError(e);render();
+ });
+}
+function handleSyncError(e){
+ if(e.code==='bad-token'||e.code==='not-configured'||e.code==='not-updated'){
+  setSync(e.message+' Your taps are saved on this phone and will sync once it works.','err');
+  if(e.code==='bad-token'){openSetup(true,e.message)}
+  return}
+ var n=pendingCount();
+ setSync((n?n+' waiting to sync · ':'')+(navigator.onLine===false?'offline':'will retry'),'warn');
+ scheduleFlush(15000);
+}
+function removeOp(id){queue=queue.filter(function(o){return o.id!==id})}
+function mergeJournal(op,current){
+ // The sheet's text changed since this phone last saw it. Keep both: sheet text, then this phone's text.
+ var text=current&&op.text&&current.indexOf(op.text)<0?current+'\n\n'+op.text:(current||op.text);
+ queue.push({id:uid(),type:'journal',date:op.date,key:op.key,text:text,base:current});
+ saveQueue();setSync('Journal changed in the sheet too, so both versions were kept.','warn');
+ scheduleFlush(500);
+}
+function refreshDay(date,silent){
+ if(!token)return Promise.resolve();
+ if(flushing){return Promise.resolve()}
+ var g=gen;
+ if(!silent)setSync('Refreshing…','');
+ return netGet({api:'day',t:token,date:date}).then(function(r){
+  if(g!==gen||flushing)return;                    // a save finished meanwhile; this reply may be stale
+  cache[date]=r.day;saveCache();render();
+  if(!queue.length)setSync('Synced with your journal · '+stamp(),'');
+  else{setSync(pendingCount()+' waiting to sync','warn');scheduleFlush(500)}
+ },function(e){
+  if(e.code==='no-row'){setSync(e.message,'warn');return}
+  if(e.code==='bad-token'||e.code==='not-configured'||e.code==='not-updated'){handleSyncError(e);return}
+  if(!silent||!queue.length)setSync((pendingCount()?pendingCount()+' waiting to sync · ':'')+(navigator.onLine===false?'offline, showing last saved numbers':'could not reach the sheet, showing last saved numbers'),'warn');
+ });
+}
+function refreshAll(silent){
+ var d=curDate();
+ return refreshDay(d,silent).then(function(){var other=dkey(which==='today'?-1:0);if(!cache[other])return refreshDay(other,true)});
+}
+
+// ---------------- actions ----------------
+var lastTap=null;
+function tap(k,d){
+ var date=curDate();if(!editable(date))return;
+ var a=ACT[k],v=view(date),cur=v.counts[k]||0,op;
+ if(a.type==='toggle'){op={id:uid(),type:'set',date:date,key:k,value:cur?0:1};lastTap={id:op.id,date:date,key:k,inv:{type:'set',value:cur?1:0}}}
+ else{var nxt=Math.max(0,cur+d);if(nxt===cur)return;
+  op={id:uid(),type:'add',date:date,key:k,delta:nxt-cur};lastTap={id:op.id,date:date,key:k,inv:{type:'add',delta:cur-nxt}}}
+ queue.push(op);saveQueue();
+ if(navigator.vibrate)navigator.vibrate(8);
+ render();setSync(pendingCount()+' to save…','');
+ scheduleFlush(250);
+}
+function undo(){
+ if(!lastTap||lastTap.date!==curDate())return;
+ var lt=lastTap;lastTap=null;
+ var queued=queue.filter(function(o){return o.id===lt.id})[0];
+ if(queued&&!inflight[lt.id]){removeOp(lt.id)}      // not sent yet: just cancel it
+ else{queue.push({id:uid(),date:lt.date,key:lt.key,type:lt.inv.type,delta:lt.inv.delta,value:lt.inv.value})}
+ saveQueue();render();scheduleFlush(250);
+}
+var jTimers={};
+function journalEdited(k){
+ var date=curDate(),el=$(k);if(!el||!editable(date))return;
+ var snap=cache[date];if(!snap)return;
+ var text=el.value,base=snap.journal[k]||'';
+ var pend=queue.filter(function(o){return o.type==='journal'&&o.date===date&&o.key===k&&!inflight[o.id]})[0];
+ if(pend){if(text===base)removeOp(pend.id);else pend.text=text}
+ else if(text!==view(date).journal[k])queue.push({id:uid(),type:'journal',date:date,key:k,text:text,base:base});
+ saveQueue();renderStatus();scheduleFlush(800);
+}
+
+// ---------------- render ----------------
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function renderStatus(){
+ var s=$('status');var m=syncState.msg||'';
+ if(!m)m=token?'Loading…':'Not connected yet';
+ s.textContent=m;s.className='status'+(syncState.kind==='err'?' err':syncState.kind==='warn'?' warn':'');
+}
+function render(){
+ var date=curDate(),ed=editable(date),v=view(date);
+ $('tabToday').className='tab'+(which==='today'?' on':'');
+ $('tabYest').className='tab'+(which==='yesterday'?' on':'');
+ $('dateLbl').textContent=fmtDate(date);
+ $('score').textContent=v.total;
+ $('fill').style.width=Math.min(100,v.total/GOAL*100)+'%';
+ $('fill').className='fill'+(v.total>=GOAL?' done':'');
+ $('goal').className='goal'+(v.total>=GOAL?' show':'');
+ $('lock').style.display=ed?'none':'block';
+ var h='';
+ ACTS.forEach(function(a){
+  var c=v.counts[a.key]||0,step=a.step||1,dis=ed?'':' disabled',ctl;
+  if(a.type==='toggle'){
+   ctl='<button class="btn plus tog'+(c?' on':'')+'"'+dis+' data-k="'+a.key+'" data-d="'+(c?-1:1)+'">'+(c?'✓ Attended':'Mark attended')+'</button>';
+  }else{
+   ctl='<button class="btn minus"'+dis+' data-k="'+a.key+'" data-d="-'+step+'" aria-label="Subtract">−</button>'+
+       '<div class="n">'+c+'</div>'+
+       '<button class="btn plus"'+dis+' data-k="'+a.key+'" data-d="'+step+'" aria-label="Add">+</button>';
+  }
+  h+='<div class="row"><div class="lab"><b>'+esc(a.label)+'</b><span>'+esc(a.sub)+'</span></div><div class="ctl">'+ctl+'</div></div>';
+ });
+ $('acts').innerHTML=h;
+ JOURNAL.forEach(function(j){
+  var el=$(j.key);if(!el)return;
+  el.disabled=!(ed&&v.synced);
+  if(document.activeElement!==el&&!jTimers[j.key]&&el.value!==v.journal[j.key])el.value=v.journal[j.key];
+ });
+ $('undo').disabled=!(lastTap&&lastTap.date===date&&ed);
+ renderStatus();
+}
+function buildJournal(){
+ var h='';JOURNAL.forEach(function(j){h+='<label>'+esc(j.label)+'</label><textarea id="'+j.key+'"></textarea>'});
+ $('jfields').innerHTML=h;
+ JOURNAL.forEach(function(j){var el=$(j.key);
+  el.addEventListener('input',function(){clearTimeout(jTimers[j.key]);jTimers[j.key]=setTimeout(function(){jTimers[j.key]=0;journalEdited(j.key)},1500)});
+  el.addEventListener('blur',function(){clearTimeout(jTimers[j.key]);jTimers[j.key]=0;journalEdited(j.key)});
+ });
+}
+
+// ---------------- setup / settings ----------------
+function openSetup(force,msg){
+ $('setup').style.display='block';
+ $('setupTitle').textContent=token?'Settings':'One-time setup';
+ $('setupText').textContent=token?'Your sync code is saved on this phone. You can replace or forget it here.':'Paste your sync code once. It lets this app save to your Daily Success Journal. You won\'t need to sign in to Google.';
+ $('tokenForget').style.display=token?'inline-block':'none';
+ $('setupClose').style.display=(token&&!force)?'inline-block':'none';
+ $('tokenIn').value='';
+ $('setupMsg').textContent=msg||'';$('setupMsg').className='msg'+(msg?' err':'');
+ $('fails').textContent=failed.length?'Taps the sheet refused:\n'+failed.map(function(f){return f.when+' · '+f.date+' · '+f.key+' · '+f.error}).join('\n'):'';
+}
+function closeSetup(){$('setup').style.display='none'}
+function saveToken(){
+ var t=($('tokenIn').value||'').trim();
+ var msg=$('setupMsg');
+ if(!/^[A-Za-z0-9_-]{8,128}$/.test(t)){msg.textContent='That code looks incomplete. Paste the whole thing.';msg.className='msg err';return}
+ msg.textContent='Checking…';msg.className='msg';
+ var old=token;token=t;
+ netGet({api:'ping',t:t}).then(function(){
+  lsSet('d66.token',t);msg.textContent='Connected ✓';msg.className='msg ok';
+  setTimeout(closeSetup,700);setSync('Connected ✓','');refreshAll(false).then(flush);
+ },function(e){
+  token=old;
+  msg.textContent=e.code==='network'?'Could not reach Google. Check your connection and try again.':e.message;
+  msg.className='msg err';
+ });
+}
+function forgetToken(){token='';lsSet('d66.token','');openSetup(true);setSync('Not connected yet','warn')}
+
+// ---------------- wiring ----------------
+function setDay(w){which=w;lastTap=null;render();refreshDay(curDate(),false)}
+$('tabToday').addEventListener('click',function(){setDay('today')});
+$('tabYest').addEventListener('click',function(){setDay('yesterday')});
+$('refreshBtn').addEventListener('click',function(){flush().then(function(){return refreshAll(false)})});
+$('undo').addEventListener('click',undo);
+$('acts').addEventListener('click',function(ev){
+ var b=ev.target.closest?ev.target.closest('button[data-k]'):null;if(!b||b.disabled)return;
+ tap(b.getAttribute('data-k'),+b.getAttribute('data-d'));
+});
+$('tokenSave').addEventListener('click',saveToken);
+$('tokenForget').addEventListener('click',forgetToken);
+$('setupClose').addEventListener('click',closeSetup);
+$('settingsLink').addEventListener('click',function(ev){ev.preventDefault();openSetup(false)});
+function tick(){if(document.hidden)return;if(queue.length)flush();else refreshDay(curDate(),true);render()}
+setInterval(tick,30000);
+window.addEventListener('focus',tick);
+window.addEventListener('online',function(){flush().then(function(){refreshAll(true)})});
+document.addEventListener('visibilitychange',function(){if(!document.hidden)tick()});
+
+// first run: optional #t=CODE in the link saves the code (then removes it from the address bar)
+try{
+ var m=/[#&]t=([A-Za-z0-9_-]{8,128})/.exec(location.hash||'');
+ if(m){token=m[1];lsSet('d66.token',token);history.replaceState(null,'',location.pathname+location.search)}
+}catch(e){}
+
+buildJournal();render();
+if(!token)openSetup(true);
+else{flush().then(function(){return refreshAll(false)})}
+
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+})();
+</script>
+</body>
+</html>
